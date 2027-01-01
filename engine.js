@@ -423,6 +423,202 @@
     };
   }
 
+  const DAILY_HEADLINES = {
+    great: [
+      "작은 시도도 큰 박수로 돌아오는 상쾌한 하루",
+      "마음먹은 일을 밀어붙이기 딱 좋은 기운",
+      "기분 좋은 연락이나 반가운 소식이 오는 날",
+      "감각과 판단력이 또렷해 실속이 쌓이는 하루"
+    ],
+    good: [
+      "차분하게 챙길수록 기대 이상으로 풀리는 날",
+      "가까운 사람과의 대화가 복을 부르는 하루",
+      "미뤄 둔 일을 가볍게 마무리하기 좋은 타이밍",
+      "꾸준함이 빛나며 작은 성취가 쌓이는 하루"
+    ],
+    mid: [
+      "서두르지 않고 내 페이스를 지키면 편안한 날",
+      "정리와 점검에 집중하면 내일이 가벼워지는 하루",
+      "큰 변화보다 익숙한 일에 집중하기 알맞은 날",
+      "말 한마디를 부드럽게 하면 무난히 흘러가는 하루"
+    ],
+    care: [
+      "에너지 아끼며 한 템포 쉬어가기 좋은 날",
+      "큰 결정이나 충동 지출은 하루 미뤄 두세요",
+      "일정과 약속을 한 번 더 확인하면 안심되는 날",
+      "피로가 오기 쉬우니 수면과 휴식을 먼저 챙기세요"
+    ]
+  };
+
+  const DAILY_BODIES = {
+    wealth: {
+      great: "예상치 못한 이득이나 실속 있는 기회가 보입니다. 평소 눈여겨본 정보를 다시 확인해 보세요.",
+      good: "계획한 범위 안에서 무난한 수익·절약이 따라옵니다. 작은 지출도 꼼꼼히 기록하면 좋습니다.",
+      mid: "들어오고 나가는 흐름이 평온합니다. 무리한 투자나 충동 구매만 피하면 안정적입니다.",
+      care: "소소한 지출이 새기 쉬운 날입니다. 할인 문구에 흔들리지 말고 꼭 필요한 것만 고르세요."
+    },
+    work: {
+      great: "집중력과 실행력이 올라갑니다. 핵심 업무나 중요한 제안을 오전에 처리해 보세요.",
+      good: "협업과 소통이 매끄럽습니다. 동료나 거래처에 먼저 안부를 건네면 좋은 흐름이 이어집니다.",
+      mid: "새 일을 벌이기보다 진행 중인 일의 마감과 디테일을 다듬기에 알맞은 하루입니다.",
+      care: "실수하기 쉬운 날이라 숫자·문서·시간 약속을 한 번 더 더블체크하면 깔끔합니다."
+    },
+    social: {
+      great: "호감과 신뢰가 자연스럽게 오르는 날입니다. 새로운 모임이나 연락에서 반가운 인연이 열립니다.",
+      good: "가까운 사람과 따뜻한 대화가 기분을 풀어 줍니다. 먼저 웃으며 인사해 보세요.",
+      mid: "감정 기복 없이 담백한 하루입니다. 지나친 조언보다 가벼운 공감이 더 큰 힘이 됩니다.",
+      care: "사소한 말실수가 오해로 번질 수 있습니다. 결론을 서두르기보다 한 박자 듣고 답하세요."
+    },
+    health: {
+      great: "컨디션과 활력이 가볍습니다. 가벼운 산책이나 운동으로 기운을 더 끌어올려 보세요.",
+      good: "무리하지 않으면 하루 종일 안정적인 컨디션을 유지할 수 있습니다. 수분 섭취를 챙기세요.",
+      mid: "눈·목·어깨 피로가 쌓이기 쉽습니다. 틈틈이 스트레칭하고 따뜻한 차 한 잔을 곁들이세요.",
+      care: "체력이 평소보다 빨리 떨어질 수 있습니다. 과음·야식을 줄이고 일찍 쉬는 게 보약입니다."
+    }
+  };
+
+  const DAILY_DO = [
+    "미뤄 둔 메시지 1건 먼저 보내기",
+    "책상·가방 속 5분 정리하기",
+    "오늘 할 일 3가지만 적어 우선순위 정하기",
+    "점심 후 10분 가볍게 걷기",
+    "지출 내역 한 번 가볍게 점검하기",
+    "따뜻한 물 한 잔으로 하루 시작하기",
+    "고마운 사람에게 짧은 인사 남기기",
+    "잠들기 전 화면 끄고 10분 쉬기"
+  ];
+
+  const DAILY_AVOID = [
+    "배고플 때 충동 쇼핑하기",
+    "감정이 올라온 상태에서 바로 답장하기",
+    "확인 안 된 약속에 즉답하기",
+    "오래 앉아 스트레칭 없이 버티기",
+    "남과 내 속도를 비교하며 조급해하기",
+    "늦은 밤 무리하게 일·영상 이어가기"
+  ];
+
+  const LUCKY_COLORS = [
+    { name: "네이비", hex: "#23395B" },
+    { name: "포레스트 그린", hex: "#2E6F4E" },
+    { name: "버건디", hex: "#8E3131" },
+    { name: "아이보리", hex: "#D6CBB8" },
+    { name: "머스타드", hex: "#C28E2C" },
+    { name: "스카이블루", hex: "#4D82B5" },
+    { name: "차콜", hex: "#4A4E57" },
+    { name: "테라코타", hex: "#C05A3E" }
+  ];
+
+  const LUCKY_DIRS = ["동쪽", "서쪽", "남쪽", "북쪽", "남동쪽", "북서쪽", "남서쪽", "북동쪽"];
+  const LUCKY_TIMES = ["오전 9~11시", "오전 10~12시", "오후 1~3시", "오후 2~4시", "오후 4~6시", "저녁 7~9시"];
+  const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function scoreBand(s) {
+    if (s >= 84) return "great";
+    if (s >= 72) return "good";
+    if (s >= 60) return "mid";
+    return "care";
+  }
+
+  function bandLabel(b) {
+    if (b === "great") return { grade: "대길", pill: "pill-great", emoji: "☀️" };
+    if (b === "good") return { grade: "좋음", pill: "pill-good", emoji: "🌕" };
+    if (b === "mid") return { grade: "보통", pill: "pill-mid", emoji: "🌤️" };
+    return { grade: "주의", pill: "pill-warn", emoji: "🌧️" };
+  }
+
+  function calcDailyFortune(profile, offsetDays) {
+    const off = offsetDays || 0;
+    const now = new Date();
+    const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + off);
+    const ty = dt.getFullYear();
+    const tm = dt.getMonth() + 1;
+    const td = dt.getDate();
+    const wd = WEEKDAYS_KO[dt.getDay()];
+
+    const [by, bm, bd] = profile.birthDate.split("-").map(Number);
+    let solar;
+    if (profile.calendar === "lunar") {
+      const s = lunarToSolar(by, bm, bd, !!profile.isLeap);
+      solar = s ? { sy: s.sy, sm: s.sm, sd: s.sd } : { sy: by, sm: bm, sd: bd };
+    } else {
+      solar = { sy: by, sm: bm, sd: bd };
+    }
+
+    const saju = calcSaju(solar.sy, solar.sm, solar.sd, profile.timeSlot);
+    const todayGanji = dayStemBranch(ty, tm, td);
+    const tenGod = getTenGod(saju.dStem, todayGanji.s);
+
+    // Traditional stem/branch relation modulation
+    const dEl = Math.floor(saju.dStem / 2);
+    const tEl = Math.floor(todayGanji.s / 2);
+    const elDiff = (tEl - dEl + 5) % 5;
+    // 생조(인성)/식상/재성은 가점, 관성은 변동폭
+    const elBonus = [2, 6, 8, -4, 5][elDiff];
+
+    const seed = hashNum(
+      solar.sy * 10007 + solar.sm * 101 + solar.sd * 31 +
+      (profile.timeSlot + 5) * 17 +
+      ty * 997 + tm * 53 + td * 13 +
+      (profile.gender === "F" ? 7 : 0)
+    );
+
+    const clamp = (v) => Math.max(48, Math.min(96, Math.round(v)));
+    const base = 71 + elBonus + ((seed % 19) - 9);
+    const wealth = clamp(base + (((seed >> 3) % 17) - 8));
+    const work = clamp(base + (((seed >> 6) % 17) - 8));
+    const social = clamp(base + (((seed >> 9) % 17) - 8));
+    const health = clamp(base + (((seed >> 12) % 15) - 7));
+    const total = clamp((wealth + work + social + health) / 4);
+
+    const band = scoreBand(total);
+    const bl = bandLabel(band);
+    const headList = DAILY_HEADLINES[band];
+    const headline = headList[seed % headList.length];
+
+    const num1 = (seed % 9) + 1;
+    let num2 = ((seed >> 4) % 9) + 1;
+    if (num2 === num1) num2 = (num2 % 9) + 1;
+    const sortedNums = [num1, num2].sort((a, b) => a - b);
+
+    const color = LUCKY_COLORS[(seed >> 5) % LUCKY_COLORS.length];
+    const dir = LUCKY_DIRS[(seed >> 8) % LUCKY_DIRS.length];
+    const time = LUCKY_TIMES[(seed >> 11) % LUCKY_TIMES.length];
+    const doTip = DAILY_DO[(seed >> 7) % DAILY_DO.length];
+    const avoidTip = DAILY_AVOID[(seed >> 10) % DAILY_AVOID.length];
+
+    const dateLabel = `${ty}년 ${tm}월 ${td}일 (${wd})`;
+    const ganjiLabel = `${STEMS[todayGanji.s]}${BRANCHES[todayGanji.b]}일 (${STEMS_KO[todayGanji.s]}${BRANCHES_KO[todayGanji.b]}일)`;
+    const offsetLabel = off === -1 ? "어제" : (off === 1 ? "내일" : "오늘");
+
+    return {
+      offset: off,
+      offsetLabel,
+      dateLabel,
+      dateShort: `${tm}.${td}(${wd})`,
+      ganjiLabel,
+      tenGod,
+      total,
+      grade: bl.grade,
+      pill: bl.pill,
+      emoji: bl.emoji,
+      headline,
+      categories: [
+        { key: "wealth", label: "재물", icon: "💰", score: wealth, text: DAILY_BODIES.wealth[scoreBand(wealth)] },
+        { key: "work", label: "일 · 학업", icon: "💼", score: work, text: DAILY_BODIES.work[scoreBand(work)] },
+        { key: "social", label: "대인 · 연애", icon: "🤝", score: social, text: DAILY_BODIES.social[scoreBand(social)] },
+        { key: "health", label: "건강 · 컨디션", icon: "🌿", score: health, text: DAILY_BODIES.health[scoreBand(health)] }
+      ],
+      lucky: {
+        color,
+        numbers: `${sortedNums[0]}, ${sortedNums[1]}`,
+        dir,
+        time
+      },
+      doTip,
+      avoidTip
+    };
+  }
+
   window.FortuneEngine = {
     TIME_SLOTS,
     solarToLunar,
@@ -430,6 +626,7 @@
     calcSaju,
     calcTojeongCode,
     calcYearGanji,
+    calcDailyFortune,
     generateFortune
   };
 })();

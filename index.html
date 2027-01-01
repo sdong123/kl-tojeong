@@ -241,6 +241,48 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
   font-size: 13px; color: #4A391A; line-height: 1.55;
 }
 
+/* Today's Fortune */
+.today-switch { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+.today-switch button {
+  min-height: 32px; padding: 0 11px; border: none; border-radius: 999px;
+  background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+}
+.today-switch button.active { background: var(--ink); color: #FFFCF7; }
+.today-hero {
+  background: linear-gradient(155deg, #FFF8EE 0%, #F4E8D4 100%);
+  border: 1px solid #DFCEB4; border-radius: 14px; padding: 14px; margin-bottom: 12px;
+}
+.today-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.today-date { font-size: 13px; color: var(--muted); font-weight: 600; }
+.today-score-row { display: flex; align-items: center; gap: 12px; }
+.today-score-badge {
+  width: 60px; height: 60px; border-radius: 16px; background: var(--seal); color: #FFFCF7;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(178, 58, 50, 0.25);
+}
+.today-score-badge b { font-size: 22px; line-height: 1.05; font-weight: 800; }
+.today-score-badge span { font-size: 10px; opacity: 0.9; }
+.today-headline { font-family: Hahmlet, serif; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.35; margin: 0; word-break: keep-all; }
+.today-ganji { font-size: 12px; color: var(--seal); font-weight: 600; margin-top: 4px; }
+.today-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.t-cat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 11px; }
+.t-cat-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; gap: 4px; }
+.t-cat-head b { font-size: 13px; color: var(--ink); }
+.t-cat-head span { font-size: 12px; font-weight: 800; color: var(--gold); }
+.t-cat p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #2B303D; word-break: keep-all; }
+.lucky-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+.lucky-item { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 9px 7px; text-align: center; }
+.lucky-item span { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+.lucky-item b { font-size: 12.5px; color: var(--ink); display: inline-flex; align-items: center; gap: 4px; }
+.color-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); display: inline-block; flex-shrink: 0; }
+.do-avoid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+@media (min-width: 560px) { .do-avoid { grid-template-columns: repeat(2, 1fr); } }
+.da-box { border-radius: 11px; padding: 9px 11px; font-size: 12.5px; line-height: 1.45; word-break: keep-all; }
+.da-box.do { background: var(--good-soft); color: #1E5139; border: 1px solid rgba(42,111,78,0.2); }
+.da-box.avoid { background: var(--warn-soft); color: #7C2620; border: 1px solid rgba(178,58,50,0.2); }
+.da-box b { display: block; font-size: 11px; margin-bottom: 2px; opacity: 0.85; }
+
 .ask-link {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   width: 100%; min-height: 46px; border-radius: 13px; text-decoration: none;
@@ -366,11 +408,13 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
 
     <div class="col">
       <nav class="section-nav" aria-label="운세 섹션 바로가기">
-        <button class="nav-pill active" data-sec="sec-summary" type="button">총운</button>
+        <button class="nav-pill active" data-sec="sec-today" type="button">오늘의 운세</button>
+        <button class="nav-pill" data-sec="sec-summary" type="button">총운</button>
         <button class="nav-pill" data-sec="sec-months" type="button">월별 운세</button>
         <button class="nav-pill" data-sec="sec-wealth" type="button">부자되기</button>
         <button class="nav-pill" data-sec="sec-health" type="button">건강운</button>
       </nav>
+      <section class="card section-card" id="sec-today"></section>
       <section class="card section-card" id="sec-summary"></section>
       <section class="card section-card" id="sec-months"></section>
       <section class="card section-card" id="sec-wealth"></section>
@@ -502,6 +546,7 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
   let monthFilter = "all";
   let highlightMonth = null;
   let editingId = null;
+  let dailyOffset = 0; // -1: 어제, 0: 오늘, 1: 내일
 
   function loadProfiles() {
     const list = [];
@@ -851,8 +896,63 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
     </div>`;
   }
 
+  function renderTodaySection(data) {
+    if (!data || !FE.calcDailyFortune) return;
+    const d = FE.calcDailyFortune(data.profile, dailyOffset);
+    const box = document.getElementById("sec-today");
+    box.innerHTML = `
+      <h2 class="card-title">
+        <span>${d.emoji} ${d.offsetLabel}의 운세</span>
+        <div class="today-switch" role="group" aria-label="날짜 선택">
+          <button type="button" data-doff="-1" class="${dailyOffset === -1 ? "active" : ""}">어제</button>
+          <button type="button" data-doff="0" class="${dailyOffset === 0 ? "active" : ""}">오늘</button>
+          <button type="button" data-doff="1" class="${dailyOffset === 1 ? "active" : ""}">내일</button>
+        </div>
+      </h2>
+      <div class="today-hero">
+        <div class="today-meta">
+          <span class="today-date">${esc(d.dateLabel)}</span>
+          <span class="pill ${d.pill}">${d.grade}</span>
+        </div>
+        <div class="today-score-row">
+          <div class="today-score-badge"><b>${d.total}</b><span>점</span></div>
+          <div style="min-width:0;flex:1;">
+            <p class="today-headline">${esc(d.headline)}</p>
+            <div class="today-ganji">일진 ${esc(d.ganjiLabel)} · 십성 ${esc(d.tenGod)}</div>
+          </div>
+        </div>
+      </div>
+      <div class="today-grid">
+        ${d.categories.map(c => `
+          <div class="t-cat">
+            <div class="t-cat-head"><b>${c.icon} ${esc(c.label)}</b><span>${c.score}점</span></div>
+            <p>${esc(c.text)}</p>
+          </div>
+        `).join("")}
+      </div>
+      <div class="lucky-strip">
+        <div class="lucky-item"><span>행운의 색</span><b><i class="color-dot" style="background:${d.lucky.color.hex}"></i>${esc(d.lucky.color.name)}</b></div>
+        <div class="lucky-item"><span>행운의 숫자</span><b>${esc(d.lucky.numbers)}</b></div>
+        <div class="lucky-item"><span>좋은 시간</span><b>${esc(d.lucky.time)}</b></div>
+      </div>
+      <div class="do-avoid">
+        <div class="da-box do"><b>✅ 오늘 추천</b>${esc(d.doTip)}</div>
+        <div class="da-box avoid"><b>⚠️ 가볍게 주의</b>${esc(d.avoidTip)}</div>
+      </div>
+    `;
+    box.querySelectorAll("[data-doff]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        dailyOffset = parseInt(btn.dataset.doff, 10);
+        renderTodaySection(data);
+      });
+    });
+  }
+
   function renderSections(data) {
     if (!data) return;
+
+    // 0) 오늘의 운세 섹션 (매일 재방문 포인트)
+    renderTodaySection(data);
 
     // 1) 총운 섹션
     document.getElementById("sec-summary").innerHTML = `
