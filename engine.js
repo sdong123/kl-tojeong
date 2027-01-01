@@ -356,9 +356,9 @@
       total: clamp(avgMonth),
       wealth: clamp(jungInfo.wealth + haInfo.wealthMod + ((seedBase % 9) - 4)),
       career: clamp(jungInfo.career + ((seedBase % 11) - 5)),
-      family: clamp(jungInfo.family + (((seedBase >> 3) % 9) - 4)),
-      health: clamp(jungInfo.health + haInfo.healthMod + (((seedBase >> 5) % 9) - 4)),
-      social: clamp(jungInfo.social + (((seedBase >> 7) % 9) - 4))
+      family: clamp(jungInfo.family + (((seedBase >>> 3) % 9) - 4)),
+      health: clamp(jungInfo.health + haInfo.healthMod + (((seedBase >>> 5) % 9) - 4)),
+      social: clamp(jungInfo.social + (((seedBase >>> 7) % 9) - 4))
     };
 
     // Element balance hint for health
