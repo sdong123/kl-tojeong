@@ -1,0 +1,1 @@
+window.VERIFIED_READINGS = {};

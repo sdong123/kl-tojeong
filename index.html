@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KL 토정비결 운세</title>
+<style>
+/*
+  디자인 구상:
+  1) 따뜻한 한지 만세력 책자 + 붉은 인장 낙관 (선택: 전통 토정비결의 신뢰감과 현대적 가독성 조화)
+  2) 황동 나침반 · 3) 밤하늘 별자리 차트
+  배경색: 한지 #F5EFE4, 카드 #FFFCF7, 먹글씨 #1C2333, 낙관 인주 #B23A32, 놋쇠금 #9A7432
+*/
+:root {
+  --bg: #F5EFE4;
+  --surface: #FFFCF7;
+  --surface-alt: #EFE7D8;
+  --border: #DFD3BF;
+  --ink: #1C2333;
+  --muted: #5D5447;
+  --seal: #B23A32;
+  --seal-soft: #F7E7E5;
+  --gold: #9A7432;
+  --gold-soft: #F5EDDC;
+  --good: #2A6F4E;
+  --good-soft: #E5F1EA;
+  --warn: #B23A32;
+  --warn-soft: #F8E8E6;
+  --mid: #6E624F;
+  --mid-soft: #EFEAE0;
+  --wood: #3A7A4C;
+  --fire: #C34A36;
+  --earth: #B58732;
+  --metal: #687382;
+  --water: #2D5D8C;
+  --shadow: 0 2px 10px rgba(45, 34, 18, 0.06);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.55; }
+body { min-height: 100vh; padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
+h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 14px 16px 24px; }
+
+/* Header */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.seal-mark {
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 2px solid var(--seal); color: var(--seal);
+  display: grid; place-items: center; font-family: Hahmlet, serif;
+  font-weight: 700; font-size: 16px; background: #FFF8F6; flex-shrink: 0;
+}
+.brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.brand .sub { font-size: 12px; color: var(--muted); }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.year-select {
+  appearance: none; background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 0 30px 0 12px; height: 44px; font-size: 15px;
+  font-weight: 700; color: var(--ink); font-family: inherit; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 19px, calc(100% - 11px) 19px;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+.btn-add {
+  height: 44px; padding: 0 14px; border-radius: 12px; border: none;
+  background: var(--ink); color: #FFFCF7; font-weight: 600; font-size: 14px;
+  cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-add:active { transform: scale(0.97); }
+
+/* Profile strip */
+.profile-strip {
+  display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px;
+  scrollbar-width: none; min-width: 0;
+}
+.profile-strip::-webkit-scrollbar { display: none; }
+.profile-chip {
+  flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+  font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;
+}
+.profile-chip.active {
+  background: var(--seal); border-color: var(--seal); color: #FFFCF7;
+  box-shadow: 0 3px 10px rgba(178, 58, 50, 0.25);
+}
+.profile-chip .del-x {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(0,0,0,0.08); font-size: 12px; line-height: 1; margin-left: 2px;
+}
+.profile-chip.active .del-x { background: rgba(255,255,255,0.24); }
+
+/* Grid layout */
+.grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 840px) {
+  .grid { grid-template-columns: 350px minmax(0, 1fr); align-items: start; }
+}
+.col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+/* Card */
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow); min-width: 0;
+}
+.card-title { margin: 0 0 10px; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+  font-family: Pretendard, sans-serif; white-space: nowrap;
+}
+.badge-verified { background: var(--seal-soft); color: var(--seal); border: 1px solid rgba(178,58,50,0.25); }
+.badge-calc { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(154,116,50,0.25); }
+
+/* Hero card */
+.hero { background: linear-gradient(155deg, #FFFCF7 0%, #F7EFE0 100%); position: relative; overflow: hidden; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hero-meta { flex: 1; min-width: 0; }
+.hero-year { font-size: 13px; color: var(--seal); font-weight: 700; margin-bottom: 2px; }
+.hero-name { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25; }
+.hero-birth { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
+.score-ring { width: 78px; height: 78px; flex-shrink: 0; position: relative; display: grid; place-items: center; }
+.score-ring svg { width: 78px; height: 78px; transform: rotate(-90deg); }
+.score-num { position: absolute; text-align: center; line-height: 1.05; }
+.score-num b { font-size: 22px; font-weight: 800; display: block; color: var(--ink); }
+.score-num span { font-size: 10px; color: var(--muted); }
+.hero-headline {
+  margin-top: 12px; padding: 11px 13px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 14px; font-weight: 600; color: var(--ink);
+}
+.hero-source { margin-top: 8px; font-size: 11.5px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+/* Saju pillars */
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.pillar {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 8px 4px; text-align: center;
+}
+.pillar .p-lbl { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.pillar .p-box {
+  border-radius: 8px; padding: 5px 0; margin: 3px 2px; font-family: Hahmlet, serif;
+  font-size: 22px; font-weight: 700; color: #FFF; line-height: 1.1;
+}
+.pillar .p-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+.el-목 { background: var(--wood); }
+.el-화 { background: var(--fire); }
+.el-토 { background: var(--earth); }
+.el-금 { background: var(--metal); }
+.el-수 { background: var(--water); }
+.el-미, .el-상 { background: #ABA193; }
+
+.el-bars { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.el-row { display: grid; grid-template-columns: 38px 1fr 34px; align-items: center; gap: 8px; font-size: 12px; }
+.el-track { height: 8px; border-radius: 99px; background: var(--surface-alt); overflow: hidden; }
+.el-fill { height: 100%; border-radius: 99px; }
+.saju-note { margin-top: 10px; font-size: 12px; color: var(--muted); background: var(--bg); padding: 9px 11px; border-radius: 10px; }
+
+/* Radar */
+.radar-wrap { display: flex; flex-direction: column; align-items: center; }
+.radar-wrap svg { width: 100%; max-width: 260px; height: auto; }
+.radar-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; margin-top: 8px; }
+.r-stat { background: var(--bg); border-radius: 10px; padding: 7px 6px; text-align: center; }
+.r-stat span { display: block; font-size: 11px; color: var(--muted); }
+.r-stat b { font-size: 15px; color: var(--ink); }
+
+/* Section jump bar */
+.section-nav {
+  position: sticky; top: 8px; z-index: 20;
+  display: flex; gap: 6px; background: rgba(239, 231, 216, 0.94); backdrop-filter: blur(8px);
+  padding: 5px; border-radius: 14px; border: 1px solid var(--border);
+  overflow-x: auto; scrollbar-width: none; min-width: 0;
+  box-shadow: 0 2px 10px rgba(45, 34, 18, 0.08);
+}
+.section-nav::-webkit-scrollbar { display: none; }
+.nav-pill {
+  flex: 1 0 auto; min-height: 44px; padding: 0 12px; border: none; border-radius: 10px;
+  background: transparent; color: var(--muted); font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.15s;
+}
+.nav-pill.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 6px rgba(0,0,0,0.08); }
+.section-card { scroll-margin-top: 72px; }
+.section-sub { font-size: 12px; color: var(--muted); font-weight: 500; font-family: Pretendard, sans-serif; }
+.month-best-row {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.mb-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px;
+}
+.mb-box span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.mb-box b { font-size: 13.5px; color: var(--ink); }
+.mb-box.good b { color: var(--good); }
+.mb-box.warn b { color: var(--warn); }
+
+/* Section reading */
+.reading-item { padding: 13px 0; border-bottom: 1px solid var(--surface-alt); }
+.reading-item:last-child { border-bottom: none; padding-bottom: 0; }
+.reading-item:first-child { padding-top: 0; }
+.r-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.r-head h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
+.r-score { font-size: 12px; font-weight: 700; color: var(--gold); background: var(--gold-soft); padding: 2px 8px; border-radius: 99px; }
+.r-body { margin: 0; font-size: 14.5px; color: #2B303D; line-height: 1.65; word-break: keep-all; }
+
+/* Month chart */
+.mchart { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; height: 118px; padding-top: 16px; margin-bottom: 8px; }
+.mcol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; cursor: pointer; gap: 4px; }
+.mbar-wrap { width: 100%; max-width: 22px; flex: 1; display: flex; align-items: flex-end; }
+.mbar { width: 100%; border-radius: 6px 6px 3px 3px; transition: height 0.3s ease; min-height: 12px; }
+.mbar.good { background: var(--good); }
+.mbar.great { background: var(--seal); }
+.mbar.mid { background: var(--gold); }
+.mbar.warn { background: #A7A196; }
+.mlbl { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+
+/* Month filter */
+.filter-row { display: flex; gap: 6px; margin: 10px 0 12px; flex-wrap: wrap; }
+.f-chip {
+  min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--muted); font-size: 12.5px; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+}
+.f-chip.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+
+.month-list { display: flex; flex-direction: column; gap: 10px; }
+.m-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px;
+}
+.m-card.highlight { border-color: var(--seal); background: #FFF8F6; }
+.m-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; gap: 8px; }
+.m-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.pill { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.pill-great, .pill-good, .pill-활용 { background: var(--good-soft); color: var(--good); }
+.pill-mid, .pill-보통 { background: var(--mid-soft); color: var(--mid); }
+.pill-warn, .pill-주의 { background: var(--warn-soft); color: var(--warn); }
+.m-text { margin: 0; font-size: 14px; line-height: 1.6; color: #2B303D; word-break: keep-all; }
+
+.tip-box {
+  margin-top: 12px; padding: 11px 13px; border-radius: 12px;
+  background: var(--gold-soft); border: 1px solid rgba(154,116,50,0.28);
+  font-size: 13px; color: #4A391A; line-height: 1.55;
+}
+
+.ask-link {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 46px; border-radius: 13px; text-decoration: none;
+  background: var(--surface); border: 1.5px solid var(--border); color: var(--ink);
+  font-size: 13.5px; font-weight: 700; margin-top: 14px;
+}
+.ask-link:active { transform: scale(0.98); }
+
+.disclaimer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
+
+/* Modal */
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(20, 18, 14, 0.48); display: none;
+  align-items: flex-end; justify-content: center; z-index: 50; padding: 0;
+}
+@media (min-width: 600px) { .modal-bg { align-items: center; padding: 20px; } }
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 460px; background: var(--surface); border-radius: 22px 22px 0 0;
+  padding: 20px 18px calc(22px + env(safe-area-inset-bottom)); max-height: 92vh; overflow-y: auto;
+  box-shadow: 0 -8px 30px rgba(0,0,0,0.18);
+}
+@media (min-width: 600px) { .modal { border-radius: 20px; padding-bottom: 22px; } }
+.modal h2 { margin: 0 0 14px; font-size: 18px; display: flex; align-items: center; justify-content: space-between; }
+.modal-close { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); font-size: 18px; cursor: pointer; color: var(--ink); }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+.field input, .field select {
+  width: 100%; height: 46px; padding: 0 12px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
+  font-size: 15px; font-family: inherit;
+}
+.seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.seg button {
+  height: 44px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: var(--bg); color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;
+}
+.seg button.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+.btn-submit {
+  width: 100%; height: 48px; border-radius: 14px; border: none; margin-top: 6px;
+  background: var(--seal); color: #FFF; font-size: 15.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.btn-submit:active { transform: scale(0.98); }
+.edit-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  border-radius: 8px; padding: 3px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+}
+.hero-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.share-btn {
+  border: none; background: var(--seal); color: #FFFCF7;
+  border-radius: 10px; min-height: 34px; padding: 0 12px; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 4px;
+}
+.share-btn:active { transform: scale(0.96); }
+.share-preview-wrap {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+  padding: 10px; display: flex; justify-content: center; margin-bottom: 12px;
+}
+.share-preview-wrap canvas {
+  max-width: 100%; max-height: 320px; width: auto; height: auto;
+  border-radius: 10px; box-shadow: 0 4px 16px rgba(45, 34, 18, 0.14);
+}
+.share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.btn-share-main {
+  grid-column: 1 / -1; height: 48px; border-radius: 14px; border: none;
+  background: var(--seal); color: #FFF; font-size: 15px; font-weight: 700;
+  cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  text-decoration: none;
+}
+.btn-share-main:active { transform: scale(0.98); }
+.btn-share-sub {
+  height: 44px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 700;
+  cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+}
+.btn-share-sub:active { transform: scale(0.97); }
+.share-text-box {
+  display: none; margin-top: 10px;
+}
+.share-text-box.open { display: block; }
+.share-text-box label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.share-text-box textarea {
+  width: 100%; min-height: 92px; padding: 10px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
+  font-size: 12.5px; font-family: inherit; line-height: 1.5; resize: vertical;
+  -webkit-user-select: text; user-select: text;
+}
+.share-note { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; text-align: center; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(16px);
+  background: rgba(28, 35, 51, 0.94); color: #FFF; padding: 10px 18px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 90;
+  white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal-mark">命</div>
+      <div>
+        <h1>KL 토정비결 운세</h1>
+        <div class="sub">매년 쓰는 신년운세 · 가족·지인 함께 보기</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <select id="yearSelect" class="year-select" aria-label="운세 연도 선택"></select>
+      <button id="openAddBtn" class="btn-add" type="button">+ 인물 추가</button>
+    </div>
+  </header>
+
+  <nav id="profileStrip" class="profile-strip" aria-label="등록된 인물 목록"></nav>
+
+  <main class="grid" id="mainGrid" style="display:none;">
+    <div class="col">
+      <section class="card hero" id="heroCard"></section>
+      <section class="card" id="radarCard"></section>
+      <section class="card" id="sajuCard"></section>
+    </div>
+
+    <div class="col">
+      <nav class="section-nav" aria-label="운세 섹션 바로가기">
+        <button class="nav-pill active" data-sec="sec-summary" type="button">총운</button>
+        <button class="nav-pill" data-sec="sec-months" type="button">월별 운세</button>
+        <button class="nav-pill" data-sec="sec-wealth" type="button">부자되기</button>
+        <button class="nav-pill" data-sec="sec-health" type="button">건강운</button>
+      </nav>
+      <section class="card section-card" id="sec-summary"></section>
+      <section class="card section-card" id="sec-months"></section>
+      <section class="card section-card" id="sec-wealth"></section>
+      <section class="card section-card" id="sec-health"></section>
+    </div>
+  </main>
+
+  <section class="card" id="emptyState" style="max-width:480px;margin:8px auto 0;display:none;">
+    <h2 class="card-title"><span>생년월일 입력하고 운세 보기</span></h2>
+    <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);">이름(선택), 성별, 양력·음력, 생년월일, 태어난 시간을 입력하면 해당 연도의 토정비결 144괘와 만세력을 바로 볼 수 있어요.</p>
+    <div class="field">
+      <label for="eName">이름 또는 호칭 (선택)</label>
+      <input id="eName" type="text" placeholder="예: 홍길동, 나, 가족" maxlength="20">
+    </div>
+    <div class="field">
+      <label>성별</label>
+      <div class="seg" id="eGenderSeg">
+        <button type="button" data-val="M" class="active">남자</button>
+        <button type="button" data-val="F">여자</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>달력 구분</label>
+      <div class="seg seg-3" id="eCalSeg">
+        <button type="button" data-val="solar" class="active">양력</button>
+        <button type="button" data-val="lunar">음력(평달)</button>
+        <button type="button" data-val="leap">음력(윤달)</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="eBirth">생년월일 (1930~2030)</label>
+      <input id="eBirth" type="date" min="1930-01-01" max="2030-12-31" value="1990-01-01">
+    </div>
+    <div class="field">
+      <label for="eTime">태어난 시간 (모르시면 '시간 모름')</label>
+      <select id="eTime"></select>
+    </div>
+    <button id="eSubmitBtn" class="btn-submit" type="button">운세 보기</button>
+  </section>
+
+  <p class="disclaimer">
+    ※ 입력한 생년월일·시간은 공용 저장소나 서버에 남지 않으며, 이 화면을 닫으면 자동으로 지워집니다.<br>
+    전통 토정비결·사주는 한 해의 흐름을 살피는 참고용 풀이입니다.
+  </p>
+</div>
+
+<!-- Add / Edit Modal -->
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h2 id="modalTitle">
+      <span id="modalTitleText">새 인물 등록</span>
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="닫기">×</button>
+    </h2>
+    <div class="field">
+      <label for="fName">이름 또는 호칭 (선택)</label>
+      <input id="fName" type="text" placeholder="예: 홍길동, 나, 가족" maxlength="20">
+    </div>
+    <div class="field">
+      <label>성별</label>
+      <div class="seg" id="fGenderSeg">
+        <button type="button" data-val="M" class="active">남자</button>
+        <button type="button" data-val="F">여자</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>달력 구분</label>
+      <div class="seg seg-3" id="fCalSeg">
+        <button type="button" data-val="solar" class="active">양력</button>
+        <button type="button" data-val="lunar">음력(평달)</button>
+        <button type="button" data-val="leap">음력(윤달)</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="fBirth">생년월일 (1930~2030)</label>
+      <input id="fBirth" type="date" min="1930-01-01" max="2030-12-31" value="1990-01-01">
+    </div>
+    <div class="field">
+      <label for="fTime">태어난 시간 (모르시면 '시간 모름')</label>
+      <select id="fTime"></select>
+    </div>
+    <button id="saveProfileBtn" class="btn-submit" type="button">저장하고 운세 보기</button>
+  </div>
+</div>
+
+<!-- Share Modal -->
+<div class="modal-bg" id="shareBg" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="modal">
+    <h2 id="shareTitle">
+      <span>내 운세 결과 공유하기</span>
+      <button class="modal-close" id="closeShareBtn" type="button" aria-label="닫기">×</button>
+    </h2>
+    <div class="seg" id="shareFmtSeg" style="margin-bottom:10px;">
+      <button type="button" data-fmt="feed" class="active">카톡 · 인스타 피드 (4:5)</button>
+      <button type="button" data-fmt="story">인스타 스토리 (9:16)</button>
+    </div>
+    <div class="share-preview-wrap">
+      <canvas id="shareCanvas" width="1080" height="1350"></canvas>
+    </div>
+    <div class="share-grid">
+      <a id="shareImgBtn" class="btn-share-main" href="#" download="KL-토정비결-운세-결과.png">🖼️ 이미지로 공유 (카톡 · 인스타 · 문자)</a>
+      <button id="copyTextBtn" class="btn-share-sub" type="button">📋 결과 텍스트</button>
+      <button id="copyUrlBtn" class="btn-share-sub" type="button">🔗 결과 URL</button>
+    </div>
+    <div id="shareTextBox" class="share-text-box">
+      <label id="shareTextLabel" for="shareTextArea">길게 눌러 복사해 주세요</label>
+      <textarea id="shareTextArea" readonly></textarea>
+    </div>
+    <p class="share-note">이미지를 누르면 휴대폰 공유 시트가 열려 카톡·인스타 스토리/피드·저장으로 바로 보낼 수 있어요.<br>URL 복사는 생년월일을 링크 주소(#r=)에 담아 상대 브라우저에서 바로 열립니다.</p>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="lunar_data.js"></script>
+<script src="shinhan_2027.js"></script>
+<script src="engine.js"></script>
+<script>
+(function () {
+  const FE = window.FortuneEngine;
+  const STORE = sessionStorage; // 기기·현재 화면에서만 임시 유지 (공유 시 타인에게 노출 방지)
+  const PROFILE_PREFIX = "tj_prof_";
+  const STATE_KEY_ACTIVE = "tj_active_id";
+  const STATE_KEY_YEAR = "tj_year";
+
+  let profiles = loadProfiles();
+  let activeId = STORE.getItem(STATE_KEY_ACTIVE) || (profiles[0] ? profiles[0].id : null);
+  if (activeId && !profiles.find(p => p.id === activeId)) activeId = profiles[0] ? profiles[0].id : null;
+  let targetYear = parseInt(STORE.getItem(STATE_KEY_YEAR) || "2027", 10);
+  if (isNaN(targetYear) || targetYear < 2025 || targetYear > 2035) targetYear = 2027;
+  let monthFilter = "all";
+  let highlightMonth = null;
+  let editingId = null;
+
+  function loadProfiles() {
+    const list = [];
+    for (let i = 0; i < STORE.length; i++) {
+      const k = STORE.key(i);
+      if (k && k.startsWith(PROFILE_PREFIX)) {
+        try {
+          const obj = JSON.parse(STORE.getItem(k));
+          if (obj && obj.id && obj.birthDate) list.push(obj);
+        } catch (e) {}
+      }
+    }
+    list.sort((a, b) => a.id.localeCompare(b.id));
+    return list;
+  }
+
+  function saveProfile(p) {
+    STORE.setItem(PROFILE_PREFIX + p.id, JSON.stringify(p));
+    const idx = profiles.findIndex(x => x.id === p.id);
+    if (idx >= 0) profiles[idx] = p;
+    else profiles.push(p);
+  }
+
+  function removeProfile(id) {
+    STORE.removeItem(PROFILE_PREFIX + id);
+    profiles = profiles.filter(p => p.id !== id);
+    if (activeId === id) {
+      activeId = profiles[0] ? profiles[0].id : null;
+      if (activeId) STORE.setItem(STATE_KEY_ACTIVE, activeId);
+      else STORE.removeItem(STATE_KEY_ACTIVE);
+    }
+    render();
+  }
+
+  // Init year selector
+  const yearSelect = document.getElementById("yearSelect");
+  for (let y = 2025; y <= 2035; y++) {
+    const opt = document.createElement("option");
+    opt.value = String(y);
+    opt.textContent = `${y}년 (${FE.calcYearGanji(y).hanja.replace("년","")})`;
+    if (y === targetYear) opt.selected = true;
+    yearSelect.appendChild(opt);
+  }
+  yearSelect.addEventListener("change", () => {
+    targetYear = parseInt(yearSelect.value, 10);
+    STORE.setItem(STATE_KEY_YEAR, String(targetYear));
+    highlightMonth = null;
+    render();
+  });
+
+  // Init time select (modal + empty state)
+  const fTime = document.getElementById("fTime");
+  const eTime = document.getElementById("eTime");
+  FE.TIME_SLOTS.forEach(s => {
+    const opt = document.createElement("option");
+    opt.value = String(s.id);
+    opt.textContent = s.label;
+    fTime.appendChild(opt);
+    const opt2 = opt.cloneNode(true);
+    eTime.appendChild(opt2);
+  });
+
+  // Empty state form controls
+  let eGender = "M";
+  let eCal = "solar";
+  document.querySelectorAll("#eGenderSeg button").forEach(btn => {
+    btn.addEventListener("click", () => { eGender = btn.dataset.val; setSeg("eGenderSeg", eGender); });
+  });
+  document.querySelectorAll("#eCalSeg button").forEach(btn => {
+    btn.addEventListener("click", () => { eCal = btn.dataset.val; setSeg("eCalSeg", eCal); });
+  });
+  document.getElementById("eSubmitBtn").addEventListener("click", () => {
+    const birthDate = document.getElementById("eBirth").value;
+    if (!birthDate) return;
+    const name = document.getElementById("eName").value.trim() || "방문자";
+    const prof = {
+      id: "p_" + Date.now(),
+      name,
+      gender: eGender,
+      calendar: eCal === "solar" ? "solar" : "lunar",
+      isLeap: eCal === "leap",
+      birthDate,
+      timeSlot: parseInt(eTime.value, 10)
+    };
+    saveProfile(prof);
+    activeId = prof.id;
+    STORE.setItem(STATE_KEY_ACTIVE, activeId);
+    render();
+  });
+
+  // Modal controls
+  const modalBg = document.getElementById("modalBg");
+  const fName = document.getElementById("fName");
+  const fBirth = document.getElementById("fBirth");
+  let fGender = "M";
+  let fCal = "solar";
+
+  function setSeg(containerId, val) {
+    document.querySelectorAll(`#${containerId} button`).forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.val === val);
+    });
+  }
+
+  document.querySelectorAll("#fGenderSeg button").forEach(btn => {
+    btn.addEventListener("click", () => { fGender = btn.dataset.val; setSeg("fGenderSeg", fGender); });
+  });
+  document.querySelectorAll("#fCalSeg button").forEach(btn => {
+    btn.addEventListener("click", () => { fCal = btn.dataset.val; setSeg("fCalSeg", fCal); });
+  });
+
+  function openModal(prof) {
+    if (prof) {
+      editingId = prof.id;
+      document.getElementById("modalTitleText").textContent = "인물 정보 수정";
+      fName.value = prof.name;
+      fGender = prof.gender;
+      fCal = prof.calendar === "lunar" ? (prof.isLeap ? "leap" : "lunar") : "solar";
+      fBirth.value = prof.birthDate;
+      fTime.value = String(prof.timeSlot);
+    } else {
+      editingId = null;
+      document.getElementById("modalTitleText").textContent = "새 인물 등록";
+      fName.value = "";
+      fGender = "M";
+      fCal = "solar";
+      fBirth.value = "1990-01-01";
+      fTime.value = "-1";
+    }
+    setSeg("fGenderSeg", fGender);
+    setSeg("fCalSeg", fCal);
+    modalBg.classList.add("open");
+  }
+
+  document.getElementById("openAddBtn").addEventListener("click", () => openModal(null));
+  document.getElementById("closeModalBtn").addEventListener("click", () => modalBg.classList.remove("open"));
+  modalBg.addEventListener("click", (e) => { if (e.target === modalBg) modalBg.classList.remove("open"); });
+
+  document.getElementById("saveProfileBtn").addEventListener("click", () => {
+    const name = fName.value.trim() || "새 인물";
+    const birthDate = fBirth.value;
+    if (!birthDate) return;
+    const isOwner = editingId ? !!profiles.find(p => p.id === editingId)?.isOwner : false;
+    const prof = {
+      id: editingId || ("p_" + Date.now()),
+      name,
+      gender: fGender,
+      calendar: fCal === "solar" ? "solar" : "lunar",
+      isLeap: fCal === "leap",
+      birthDate,
+      timeSlot: parseInt(fTime.value, 10),
+      isOwner
+    };
+    saveProfile(prof);
+    activeId = prof.id;
+    STORE.setItem(STATE_KEY_ACTIVE, activeId);
+    modalBg.classList.remove("open");
+    render();
+  });
+
+  // Section jump navigation
+  const navPills = document.querySelectorAll(".nav-pill");
+  navPills.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const secId = btn.dataset.sec;
+      navPills.forEach(b => b.classList.toggle("active", b === btn));
+      const el = document.getElementById(secId);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  function renderProfileStrip() {
+    const strip = document.getElementById("profileStrip");
+    strip.innerHTML = "";
+    profiles.forEach(p => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "profile-chip" + (p.id === activeId ? " active" : "");
+      btn.textContent = p.name;
+      btn.addEventListener("click", (e) => {
+        if (e.target.classList.contains("del-x")) {
+          removeProfile(p.id);
+          return;
+        }
+        activeId = p.id;
+        highlightMonth = null;
+        STORE.setItem(STATE_KEY_ACTIVE, activeId);
+        render();
+      });
+      const x = document.createElement("span");
+      x.className = "del-x";
+      x.textContent = "×";
+      x.setAttribute("aria-label", p.name + " 삭제");
+      btn.appendChild(x);
+      strip.appendChild(btn);
+    });
+  }
+
+  function renderRadarSvg(radar) {
+    const labels = [
+      ["재물", radar.wealth],
+      ["직장", radar.career],
+      ["대인", radar.social],
+      ["가정", radar.family],
+      ["건강", radar.health]
+    ];
+    const cx = 130, cy = 116, r = 82;
+    const pts = (scale) => labels.map((_, i) => {
+      const ang = -Math.PI / 2 + (Math.PI * 2 * i) / 5;
+      return `${(cx + Math.cos(ang) * r * scale).toFixed(1)},${(cy + Math.sin(ang) * r * scale).toFixed(1)}`;
+    }).join(" ");
+    const valPts = labels.map(([, v], i) => {
+      const ang = -Math.PI / 2 + (Math.PI * 2 * i) / 5;
+      const sc = Math.max(0.18, v / 100);
+      return `${(cx + Math.cos(ang) * r * sc).toFixed(1)},${(cy + Math.sin(ang) * r * sc).toFixed(1)}`;
+    }).join(" ");
+    const textEls = labels.map(([lbl, v], i) => {
+      const ang = -Math.PI / 2 + (Math.PI * 2 * i) / 5;
+      const tx = cx + Math.cos(ang) * (r + 22);
+      const ty = cy + Math.sin(ang) * (r + 18) + 4;
+      return `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2333">${lbl}</text>`;
+    }).join("");
+    const grid = [1, 0.75, 0.5, 0.25].map(s => `<polygon points="${pts(s)}" fill="none" stroke="#DFD3BF" stroke-width="1"/>`).join("");
+    const spokes = labels.map((_, i) => {
+      const ang = -Math.PI / 2 + (Math.PI * 2 * i) / 5;
+      return `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(ang) * r).toFixed(1)}" y2="${(cy + Math.sin(ang) * r).toFixed(1)}" stroke="#E8DEC9" stroke-width="1"/>`;
+    }).join("");
+
+    return `<svg viewBox="0 0 260 228" aria-label="오각형 운세 균형 그래프">
+      ${grid}${spokes}
+      <polygon points="${valPts}" fill="rgba(178,58,50,0.18)" stroke="#B23A32" stroke-width="2.2"/>
+      ${labels.map(([, v], i) => {
+        const ang = -Math.PI / 2 + (Math.PI * 2 * i) / 5;
+        const sc = Math.max(0.18, v / 100);
+        return `<circle cx="${(cx + Math.cos(ang) * r * sc).toFixed(1)}" cy="${(cy + Math.sin(ang) * r * sc).toFixed(1)}" r="3.5" fill="#B23A32"/>`;
+      }).join("")}
+      ${textEls}
+    </svg>`;
+  }
+
+  let currentData = null;
+
+  function render() {
+    renderProfileStrip();
+    const mainGrid = document.getElementById("mainGrid");
+    const emptyState = document.getElementById("emptyState");
+    if (profiles.length === 0) {
+      mainGrid.style.display = "none";
+      emptyState.style.display = "block";
+      return;
+    }
+    mainGrid.style.display = "";
+    emptyState.style.display = "none";
+    const prof = profiles.find(p => p.id === activeId) || profiles[0];
+    const data = FE.generateFortune(prof, targetYear);
+    currentData = data;
+    if (!data) return;
+
+    // Hero
+    const circ = 2 * Math.PI * 31;
+    const dash = ((data.overallScore / 100) * circ).toFixed(1);
+    document.getElementById("heroCard").innerHTML = `
+      <div class="hero-top">
+        <div class="hero-meta">
+          <div class="hero-year">${targetYear} ${data.ganjiYear} · ${data.ageLabel}</div>
+          <h2 class="hero-name">${esc(prof.name)}</h2>
+          <div class="hero-birth">${esc(data.birthDisplay)}</div>
+        </div>
+        <div class="score-ring">
+          <svg viewBox="0 0 76 76">
+            <circle cx="38" cy="38" r="31" fill="none" stroke="#E5DAC6" stroke-width="7"/>
+            <circle cx="38" cy="38" r="31" fill="none" stroke="#B23A32" stroke-width="7" stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}"/>
+          </svg>
+          <div class="score-num"><b>${data.overallScore}</b><span>종합지수</span></div>
+        </div>
+      </div>
+      <div class="hero-headline">${esc(data.headline)}</div>
+      <div class="hero-source">
+        <span class="badge ${data.isVerified ? "badge-verified" : "badge-calc"}">${data.isVerified ? "신한라이프 확인본" : `토정 ${data.gwae.code}괘 계산본`}</span>
+        <div class="hero-actions">
+          <button class="edit-btn" id="editActiveBtn" type="button">생일·시간 수정</button>
+          <button class="share-btn" id="openShareBtn" type="button">공유하기</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("editActiveBtn").addEventListener("click", () => openModal(prof));
+    document.getElementById("openShareBtn").addEventListener("click", () => openShareModal(data));
+
+    // Radar
+    document.getElementById("radarCard").innerHTML = `
+      <h2 class="card-title"><span>운세 밸런스</span><span style="font-size:12px;color:var(--muted);font-weight:500;">100점 만점 기준</span></h2>
+      <div class="radar-wrap">
+        ${renderRadarSvg(data.radar)}
+        <div class="radar-legend">
+          <div class="r-stat"><span>재물</span><b>${data.radar.wealth}</b></div>
+          <div class="r-stat"><span>직장</span><b>${data.radar.career}</b></div>
+          <div class="r-stat"><span>대인</span><b>${data.radar.social}</b></div>
+          <div class="r-stat"><span>가정</span><b>${data.radar.family}</b></div>
+          <div class="r-stat"><span>건강</span><b>${data.radar.health}</b></div>
+          <div class="r-stat"><span>괘번호</span><b>${data.gwae.code}</b></div>
+        </div>
+      </div>
+    `;
+
+    // Saju
+    const elTotal = Math.max(1, data.elements.wood + data.elements.fire + data.elements.earth + data.elements.metal + data.elements.water);
+    const elRows = [
+      ["목", data.elements.wood, "el-목"],
+      ["화", data.elements.fire, "el-화"],
+      ["토", data.elements.earth, "el-토"],
+      ["금", data.elements.metal, "el-금"],
+      ["수", data.elements.water, "el-수"]
+    ].map(([lbl, v, cls]) => {
+      const pct = Math.round((v / elTotal) * 100);
+      return `<div class="el-row"><span><b>${lbl}</b></span><div class="el-track"><div class="el-fill ${cls}" style="width:${pct}%"></div></div><span style="text-align:right;color:var(--muted)">${v}</span></div>`;
+    }).join("");
+
+    document.getElementById("sajuCard").innerHTML = `
+      <h2 class="card-title"><span>만세력 사주명식</span><span style="font-size:11.5px;color:var(--muted);font-weight:500;">${esc(data.strength)}</span></h2>
+      <div class="pillars">
+        ${data.pillars.map(p => `
+          <div class="pillar">
+            <div class="p-lbl">${p.label}</div>
+            <div class="p-box el-${p.stemEl}">${p.stem}</div>
+            <div class="p-sub">${p.stemSub}</div>
+            <div class="p-box el-${p.branchEl}">${p.branch}</div>
+            <div class="p-sub">${p.branchSub}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="el-bars">${elRows}</div>
+      <div class="saju-note">${esc(data.daeunNote)}</div>
+    `;
+
+    renderSections(data);
+  }
+
+  function renderMonthChart(months) {
+    return `<div class="mchart" aria-label="1~12월 운세 흐름 막대 그래프">
+      ${months.map(mo => {
+        const h = Math.max(18, Math.min(100, mo.score));
+        const cls = mo.score >= 85 ? "great" : (mo.score >= 73 ? "good" : (mo.score >= 58 ? "mid" : "warn"));
+        return `<div class="mcol" data-month="${mo.m}">
+          <div class="mbar-wrap"><div class="mbar ${cls}" style="height:${h}%"></div></div>
+          <span class="mlbl">${mo.m}</span>
+        </div>`;
+      }).join("")}
+    </div>`;
+  }
+
+  function renderSections(data) {
+    if (!data) return;
+
+    // 1) 총운 섹션
+    document.getElementById("sec-summary").innerHTML = `
+      <h2 class="card-title"><span>📜 ${targetYear}년 총운</span><span class="r-score">종합 ${data.radar.total}점</span></h2>
+      <div class="reading-item">
+        <div class="r-head"><h3>연간 총론</h3><span class="section-sub">${esc(data.headline)}</span></div>
+        <p class="r-body">${esc(data.tojeong.summary)}</p>
+      </div>
+      <div class="reading-item">
+        <div class="r-head"><h3>💰 재물운</h3><span class="r-score">${data.radar.wealth}점</span></div>
+        <p class="r-body">${esc(data.tojeong.wealth)}</p>
+      </div>
+      <div class="reading-item">
+        <div class="r-head"><h3>💼 직장 · 사업운</h3><span class="r-score">${data.radar.career}점</span></div>
+        <p class="r-body">${esc(data.tojeong.career)}</p>
+      </div>
+      <div class="reading-item">
+        <div class="r-head"><h3>🏡 가정 · 건강운</h3><span class="r-score">${data.radar.family}점</span></div>
+        <p class="r-body">${esc(data.tojeong.family)}</p>
+      </div>
+      <div class="reading-item">
+        <div class="r-head"><h3>🤝 이성 · 대인관계</h3><span class="r-score">${data.radar.social}점</span></div>
+        <p class="r-body">${esc(data.tojeong.social)}</p>
+      </div>
+    `;
+
+    // 2) 월별 운세 섹션
+    renderMonthsSection(data);
+
+    // 3) 부자되기 섹션
+    document.getElementById("sec-wealth").innerHTML = `
+      <h2 class="card-title"><span>💰 ${targetYear}년 부자되기</span><span class="r-score">재물 ${data.radar.wealth}점</span></h2>
+      <div class="reading-item">
+        <div class="r-head"><h3>부자되기 총론</h3></div>
+        <p class="r-body">${esc(data.wealth2027.summary)}</p>
+      </div>
+      <div class="reading-item">
+        <div class="r-head"><h3>📊 운용 전략</h3></div>
+        <p class="r-body">${esc(data.wealth2027.detail)}</p>
+      </div>
+      <div class="tip-box">🗓️ ${esc(data.wealth2027.janTip)}</div>
+      <h3 style="margin:16px 0 8px;font-size:15px;">월별 재물 활용등급</h3>
+      <div class="month-list">
+        ${data.wealth2027.months.map(mo => {
+          const pCls = mo.grade === "활용" ? "pill-활용" : (mo.grade === "보통" ? "pill-보통" : "pill-주의");
+          return `<div class="m-card">
+            <div class="m-top">
+              <div class="m-title">${mo.m}월</div>
+              <span class="pill ${pCls}">${mo.grade}</span>
+            </div>
+            <p class="m-text">${esc(mo.text)}</p>
+          </div>`;
+        }).join("")}
+      </div>
+    `;
+
+    // 4) 건강운 섹션
+    document.getElementById("sec-health").innerHTML = `
+      <h2 class="card-title"><span>🩺 ${targetYear}년 건강운</span><span class="r-score">건강 ${data.radar.health}점</span></h2>
+      <div class="reading-item">
+        <div class="r-head"><h3>🌿 나의 체질 · 오행 관리</h3></div>
+        <p class="r-body">${esc(data.health2027.constitution)}</p>
+      </div>
+      <div class="reading-item">
+        <div class="r-head"><h3>연간 건강 흐름</h3></div>
+        <p class="r-body">${esc(data.health2027.summary)}</p>
+      </div>
+      <div class="tip-box">🗓️ ${esc(data.health2027.janTip)}</div>
+      <h3 style="margin:16px 0 8px;font-size:15px;">월별 건강 흐름</h3>
+      <div class="month-list">
+        ${data.health2027.months.map(mo => {
+          const pCls = mo.score >= 75 ? "pill-good" : (mo.score >= 55 ? "pill-mid" : "pill-warn");
+          return `<div class="m-card">
+            <div class="m-top">
+              <div class="m-title">${mo.m}월</div>
+              <span class="pill ${pCls}">${esc(mo.grade)}점</span>
+            </div>
+            <p class="m-text">${esc(mo.text)}</p>
+          </div>`;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderMonthsSection(data) {
+    const months = data.tojeong.months;
+    const goodMs = months.filter(mo => mo.grade === "대길" || mo.grade === "좋음").map(mo => mo.m + "월");
+    const warnMs = months.filter(mo => mo.grade === "주의").map(mo => mo.m + "월");
+    const list = months.filter(mo => {
+      if (monthFilter === "good") return mo.grade === "대길" || mo.grade === "좋음";
+      if (monthFilter === "mid") return mo.grade === "보통";
+      if (monthFilter === "warn") return mo.grade === "주의";
+      return true;
+    });
+    const box = document.getElementById("sec-months");
+    box.innerHTML = `
+      <h2 class="card-title"><span>🗓️ ${targetYear}년 월별 운세</span><span class="section-sub">막대를 누르면 강조돼요</span></h2>
+      <div class="month-best-row">
+        <div class="mb-box good"><span>좋은 달</span><b>${goodMs.length ? goodMs.join(" · ") : "고르게 분포"}</b></div>
+        <div class="mb-box warn"><span>주의할 달</span><b>${warnMs.length ? warnMs.join(" · ") : "큰 주의 없음"}</b></div>
+      </div>
+      ${renderMonthChart(months)}
+      <div class="filter-row">
+        <button class="f-chip ${monthFilter === "all" ? "active" : ""}" data-mf="all" type="button">전체 (12)</button>
+        <button class="f-chip ${monthFilter === "good" ? "active" : ""}" data-mf="good" type="button">대길 · 좋음</button>
+        <button class="f-chip ${monthFilter === "mid" ? "active" : ""}" data-mf="mid" type="button">보통</button>
+        <button class="f-chip ${monthFilter === "warn" ? "active" : ""}" data-mf="warn" type="button">주의</button>
+      </div>
+      <div class="month-list">
+        ${list.map(mo => {
+          const pCls = mo.grade === "대길" ? "pill-great" : (mo.grade === "좋음" ? "pill-good" : (mo.grade === "보통" ? "pill-mid" : "pill-warn"));
+          return `<div class="m-card ${highlightMonth === mo.m ? "highlight" : ""}" id="mc_${mo.m}">
+            <div class="m-top">
+              <div class="m-title">${mo.m}월 · ${esc(mo.tag)}</div>
+              <span class="pill ${pCls}">${mo.grade}</span>
+            </div>
+            <p class="m-text">${esc(mo.text)}</p>
+          </div>`;
+        }).join("")}
+      </div>
+    `;
+    box.querySelectorAll(".f-chip").forEach(b => {
+      b.addEventListener("click", () => { monthFilter = b.dataset.mf; renderMonthsSection(data); });
+    });
+    box.querySelectorAll(".mcol").forEach(c => {
+      c.addEventListener("click", () => {
+        highlightMonth = parseInt(c.dataset.month, 10);
+        monthFilter = "all";
+        renderMonthsSection(data);
+        const el = document.getElementById("mc_" + highlightMonth);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+  }
+
+  // Selectable text helper (Android/iOS WebView safe)
+  function showSelectableText(text, label, okMsg) {
+    const box = document.getElementById("shareTextBox");
+    const lbl = document.getElementById("shareTextLabel");
+    const ta = document.getElementById("shareTextArea");
+    lbl.textContent = label;
+    ta.value = text;
+    box.classList.add("open");
+    ta.focus();
+    ta.select();
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch (e) {}
+    showToast(copied ? okMsg : "아래 상자 내용을 길게 눌러 복사해 주세요!");
+  }
+
+  // Share modal + Canvas card renderer (카톡 · 인스타 피드 4:5 / 스토리 9:16)
+  const shareBg = document.getElementById("shareBg");
+  const shareCanvas = document.getElementById("shareCanvas");
+  const shareImgBtn = document.getElementById("shareImgBtn");
+  let shareFmt = "feed";
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapLines(ctx, text, maxWidth, maxLines) {
+    const words = String(text || "").split(/\s+/);
+    const lines = [];
+    let cur = "";
+    for (const w of words) {
+      const test = cur ? cur + " " + w : w;
+      if (ctx.measureText(test).width > maxWidth && cur) {
+        lines.push(cur);
+        cur = w;
+        if (lines.length === maxLines - 1) break;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) lines.length = maxLines;
+    return lines;
+  }
+
+  function drawShareCard(data, fmt) {
+    const W = 1080;
+    const H = fmt === "story" ? 1920 : 1350;
+    shareCanvas.width = W;
+    shareCanvas.height = H;
+    const ctx = shareCanvas.getContext("2d");
+
+    // Background hanji gradient
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#F8F3E8");
+    bg.addColorStop(0.55, "#F2E9D8");
+    bg.addColorStop(1, "#EAE0CC");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle decorative corner frame
+    ctx.strokeStyle = "rgba(154, 116, 50, 0.28)";
+    ctx.lineWidth = 4;
+    roundRect(ctx, 44, 44, W - 88, H - 88, 36);
+    ctx.stroke();
+
+    const padX = 88;
+    let y = fmt === "story" ? 150 : 108;
+
+    // Seal mark + brand
+    ctx.strokeStyle = "#B23A32";
+    ctx.lineWidth = 5;
+    roundRect(ctx, padX, y, 76, 76, 16);
+    ctx.stroke();
+    ctx.fillStyle = "#B23A32";
+    ctx.font = "700 40px Hahmlet, Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.fillText("命", padX + 38, y + 52);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1C2333";
+    ctx.font = "700 34px Hahmlet, Georgia, serif";
+    ctx.fillText("KL 토정비결 운세", padX + 98, y + 36);
+    ctx.fillStyle = "#5D5447";
+    ctx.font = "500 24px Pretendard, sans-serif";
+    ctx.fillText(`${data.targetYear} ${data.ganjiYear}`, padX + 98, y + 70);
+
+    y += fmt === "story" ? 140 : 118;
+
+    // Name + Headline card
+    ctx.fillStyle = "#FFFCF7";
+    roundRect(ctx, padX, y, W - padX * 2, fmt === "story" ? 310 : 250, 28);
+    ctx.fill();
+    ctx.strokeStyle = "#DFD3BF";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#B23A32";
+    ctx.font = "700 26px Pretendard, sans-serif";
+    ctx.fillText(`${data.profile.name}님의 ${data.targetYear}년 운세`, padX + 44, y + 66);
+
+    ctx.fillStyle = "#1C2333";
+    ctx.font = "700 48px Hahmlet, Georgia, serif";
+    ctx.fillText(`${data.gwae.code}괘 · ${data.overallScore}점`, padX + 44, y + 132);
+
+    ctx.fillStyle = "#5D5447";
+    ctx.font = "600 26px Pretendard, sans-serif";
+    ctx.fillText(data.headline, padX + 44, y + 186);
+
+    // Score Ring right
+    const rx = W - padX - 110;
+    const ry = y + (fmt === "story" ? 155 : 125);
+    const rr = 66;
+    ctx.beginPath();
+    ctx.arc(rx, ry, rr, 0, Math.PI * 2);
+    ctx.strokeStyle = "#E5DAC6";
+    ctx.lineWidth = 14;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(rx, ry, rr, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * Math.min(100, data.overallScore) / 100));
+    ctx.strokeStyle = "#B23A32";
+    ctx.lineWidth = 14;
+    ctx.lineCap = "round";
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#1C2333";
+    ctx.font = "800 42px Pretendard, sans-serif";
+    ctx.fillText(String(data.overallScore), rx, ry + 12);
+    ctx.fillStyle = "#5D5447";
+    ctx.font = "600 18px Pretendard, sans-serif";
+    ctx.fillText("종합지수", rx, ry + 36);
+    ctx.textAlign = "left";
+
+    y += (fmt === "story" ? 310 : 250) + (fmt === "story" ? 48 : 34);
+
+    // 5 Stat boxes
+    const stats = [
+      ["재물", data.radar.wealth],
+      ["직장", data.radar.career],
+      ["대인", data.radar.social],
+      ["가정", data.radar.family],
+      ["건강", data.radar.health]
+    ];
+    const gap = 16;
+    const bw = (W - padX * 2 - gap * 4) / 5;
+    stats.forEach(([lbl, val], i) => {
+      const bx = padX + i * (bw + gap);
+      ctx.fillStyle = "#FFFCF7";
+      roundRect(ctx, bx, y, bw, 118, 20);
+      ctx.fill();
+      ctx.strokeStyle = "#DFD3BF";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#5D5447";
+      ctx.font = "600 22px Pretendard, sans-serif";
+      ctx.fillText(lbl, bx + bw / 2, y + 44);
+      ctx.fillStyle = "#B23A32";
+      ctx.font = "800 36px Pretendard, sans-serif";
+      ctx.fillText(String(val), bx + bw / 2, y + 90);
+    });
+    ctx.textAlign = "left";
+    y += 118 + (fmt === "story" ? 48 : 34);
+
+    // Summary box
+    const sumH = fmt === "story" ? 320 : 236;
+    ctx.fillStyle = "#FFFCF7";
+    roundRect(ctx, padX, y, W - padX * 2, sumH, 24);
+    ctx.fill();
+    ctx.strokeStyle = "#DFD3BF";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#1C2333";
+    ctx.font = "700 28px Hahmlet, Georgia, serif";
+    ctx.fillText("📜 한 해 총운", padX + 40, y + 54);
+    ctx.fillStyle = "#2B303D";
+    ctx.font = "500 26px Pretendard, sans-serif";
+    const lines = wrapLines(ctx, data.tojeong.summary, W - padX * 2 - 80, fmt === "story" ? 5 : 3);
+    lines.forEach((ln, i) => ctx.fillText(ln, padX + 40, y + 106 + i * 42));
+    y += sumH + (fmt === "story" ? 44 : 30);
+
+    // 12-month bar chart box
+    const chH = fmt === "story" ? 290 : 230;
+    ctx.fillStyle = "#FFFCF7";
+    roundRect(ctx, padX, y, W - padX * 2, chH, 24);
+    ctx.fill();
+    ctx.strokeStyle = "#DFD3BF";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#1C2333";
+    ctx.font = "700 26px Hahmlet, Georgia, serif";
+    ctx.fillText("🗓️ 월별 흐름 (1~12월)", padX + 40, y + 48);
+
+    const chartLeft = padX + 44;
+    const chartW = W - padX * 2 - 88;
+    const barGap = 12;
+    const barW = (chartW - barGap * 11) / 12;
+    const maxBarH = fmt === "story" ? 150 : 108;
+    const baseY = y + chH - 48;
+    data.tojeong.months.forEach((mo, i) => {
+      const bh = Math.max(18, (Math.min(100, mo.score) / 100) * maxBarH);
+      const bx = chartLeft + i * (barW + barGap);
+      ctx.fillStyle = mo.score >= 85 ? "#B23A32" : (mo.score >= 73 ? "#2A6F4E" : (mo.score >= 58 ? "#9A7432" : "#A7A196"));
+      roundRect(ctx, bx, baseY - bh, barW, bh, 8);
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#5D5447";
+      ctx.font = "600 20px Pretendard, sans-serif";
+      ctx.fillText(`${mo.m}`, bx + barW / 2, baseY + 28);
+    });
+    ctx.textAlign = "left";
+    y += chH + (fmt === "story" ? 44 : 28);
+
+    // Good/Warn months pills
+    const goodMs = data.tojeong.months.filter(mo => mo.grade === "대길" || mo.grade === "좋음").map(mo => mo.m + "월").join(" · ") || "고르게 분포";
+    const warnMs = data.tojeong.months.filter(mo => mo.grade === "주의").map(mo => mo.m + "월").join(" · ") || "큰 주의 없음";
+    ctx.fillStyle = "#E5F1EA";
+    roundRect(ctx, padX, y, W - padX * 2, 74, 18);
+    ctx.fill();
+    ctx.fillStyle = "#2A6F4E";
+    ctx.font = "700 24px Pretendard, sans-serif";
+    ctx.fillText(`좋은 달  ${goodMs}`, padX + 28, y + 46);
+    y += 90;
+
+    ctx.fillStyle = "#F8E8E6";
+    roundRect(ctx, padX, y, W - padX * 2, 74, 18);
+    ctx.fill();
+    ctx.fillStyle = "#B23A32";
+    ctx.font = "700 24px Pretendard, sans-serif";
+    ctx.fillText(`주의 달  ${warnMs}`, padX + 28, y + 46);
+
+    // Footer
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#5D5447";
+    ctx.font = "500 22px Pretendard, sans-serif";
+    ctx.fillText(`사주: ${data.sajuText}`, W / 2, H - 110);
+    ctx.fillStyle = "#9A7432";
+    ctx.font = "600 20px Pretendard, sans-serif";
+    ctx.fillText("KL 토정비결 운세 · 참고용 풀이", W / 2, H - 72);
+    ctx.textAlign = "left";
+
+    // Update download anchor with data URL (native share sheet on mobile!)
+    try {
+      const pngUrl = shareCanvas.toDataURL("image/png");
+      shareImgBtn.href = pngUrl;
+      const safeName = String(data.profile.name || "운세").replace(/[\\/:*?"<>|]/g, "");
+      shareImgBtn.download = `${safeName}-${data.targetYear}-토정비결-${fmt === "story" ? "스토리" : "카드"}.png`;
+    } catch (e) {}
+  }
+
+  function buildShareText(data) {
+    const goodMs = data.tojeong.months.filter(mo => mo.grade === "대길" || mo.grade === "좋음").map(mo => mo.m + "월").join("·") || "고르게 분포";
+    const warnMs = data.tojeong.months.filter(mo => mo.grade === "주의").map(mo => mo.m + "월").join("·") || "큰 주의 없음";
+    return [
+      `🔮 ${data.profile.name}님의 ${data.targetYear}년 KL 토정비결 운세`,
+      `• 종합지수: ${data.overallScore}점 (${data.gwae.code}괘)`,
+      `• 핵심: ${data.headline}`,
+      `• 분야별: 재물 ${data.radar.wealth} · 직장 ${data.radar.career} · 대인 ${data.radar.social} · 가정 ${data.radar.family} · 건강 ${data.radar.health}`,
+      `• 좋은 달: ${goodMs}`,
+      `• 주의 달: ${warnMs}`,
+      `• 총운: ${data.tojeong.summary}`
+    ].join("\n");
+  }
+
+  function buildShareUrl(data) {
+    const payload = {
+      y: data.targetYear,
+      n: data.profile.name,
+      g: data.profile.gender,
+      c: data.profile.calendar,
+      l: !!data.profile.isLeap,
+      b: data.profile.birthDate,
+      t: data.profile.timeSlot
+    };
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    const base = location.href.split("#")[0];
+    return `${base}#r=${encodeURIComponent(b64)}`;
+  }
+
+  function openShareModal(data) {
+    if (!data) return;
+    shareFmt = "feed";
+    document.getElementById("shareTextBox").classList.remove("open");
+    document.querySelectorAll("#shareFmtSeg button").forEach(b => b.classList.toggle("active", b.dataset.fmt === shareFmt));
+    drawShareCard(data, shareFmt);
+    shareBg.classList.add("open");
+  }
+
+  document.getElementById("closeShareBtn").addEventListener("click", () => shareBg.classList.remove("open"));
+  shareBg.addEventListener("click", (e) => { if (e.target === shareBg) shareBg.classList.remove("open"); });
+  document.querySelectorAll("#shareFmtSeg button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      shareFmt = btn.dataset.fmt;
+      document.querySelectorAll("#shareFmtSeg button").forEach(b => b.classList.toggle("active", b === btn));
+      if (currentData) drawShareCard(currentData, shareFmt);
+    });
+  });
+  shareImgBtn.addEventListener("click", () => showToast("이미지 공유 시트를 열어요!"));
+  document.getElementById("copyTextBtn").addEventListener("click", () => {
+    if (currentData) showSelectableText(buildShareText(currentData), "카톡 · 문자용 요약 (길게 눌러 복사)", "카톡용 결과 텍스트를 복사했어요!");
+  });
+  document.getElementById("copyUrlBtn").addEventListener("click", () => {
+    if (currentData) showSelectableText(buildShareUrl(currentData), "공유 결과 URL (길게 눌러 복사)", "결과 URL을 복사했어요!");
+  });
+
+  // Load shared result from #r= hash without saving to shared storage
+  function tryLoadFromHash() {
+    const h = location.hash || "";
+    const m = h.match(/#r=([^&]+)/);
+    if (!m) return;
+    try {
+      const obj = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+      if (obj && obj.b) {
+        const y = parseInt(obj.y, 10);
+        if (!isNaN(y) && y >= 2025 && y <= 2035) {
+          targetYear = y;
+          yearSelect.value = String(y);
+        }
+        const prof = {
+          id: "shared_" + Date.now(),
+          name: String(obj.n || "공유된 결과").slice(0, 20),
+          gender: obj.g === "F" ? "F" : "M",
+          calendar: obj.c === "lunar" ? "lunar" : "solar",
+          isLeap: !!obj.l,
+          birthDate: String(obj.b),
+          timeSlot: isNaN(parseInt(obj.t, 10)) ? -1 : parseInt(obj.t, 10)
+        };
+        saveProfile(prof);
+        activeId = prof.id;
+      }
+    } catch (e) {}
+  }
+
+  tryLoadFromHash();
+  render();
+})();
+</script>
+</body>
+</html>
