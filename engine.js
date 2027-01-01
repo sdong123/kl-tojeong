@@ -564,10 +564,10 @@
 
     const clamp = (v) => Math.max(48, Math.min(96, Math.round(v)));
     const base = 71 + elBonus + ((seed % 19) - 9);
-    const wealth = clamp(base + (((seed >> 3) % 17) - 8));
-    const work = clamp(base + (((seed >> 6) % 17) - 8));
-    const social = clamp(base + (((seed >> 9) % 17) - 8));
-    const health = clamp(base + (((seed >> 12) % 15) - 7));
+    const wealth = clamp(base + (((seed >>> 3) % 17) - 8));
+    const work = clamp(base + (((seed >>> 6) % 17) - 8));
+    const social = clamp(base + (((seed >>> 9) % 17) - 8));
+    const health = clamp(base + (((seed >>> 12) % 15) - 7));
     const total = clamp((wealth + work + social + health) / 4);
 
     const band = scoreBand(total);
@@ -576,15 +576,15 @@
     const headline = headList[seed % headList.length];
 
     const num1 = (seed % 9) + 1;
-    let num2 = ((seed >> 4) % 9) + 1;
+    let num2 = ((seed >>> 4) % 9) + 1;
     if (num2 === num1) num2 = (num2 % 9) + 1;
     const sortedNums = [num1, num2].sort((a, b) => a - b);
 
-    const color = LUCKY_COLORS[(seed >> 5) % LUCKY_COLORS.length];
-    const dir = LUCKY_DIRS[(seed >> 8) % LUCKY_DIRS.length];
-    const time = LUCKY_TIMES[(seed >> 11) % LUCKY_TIMES.length];
-    const doTip = DAILY_DO[(seed >> 7) % DAILY_DO.length];
-    const avoidTip = DAILY_AVOID[(seed >> 10) % DAILY_AVOID.length];
+    const color = LUCKY_COLORS[(seed >>> 5) % LUCKY_COLORS.length];
+    const dir = LUCKY_DIRS[(seed >>> 8) % LUCKY_DIRS.length];
+    const time = LUCKY_TIMES[(seed >>> 11) % LUCKY_TIMES.length];
+    const doTip = DAILY_DO[(seed >>> 7) % DAILY_DO.length];
+    const avoidTip = DAILY_AVOID[(seed >>> 10) % DAILY_AVOID.length];
 
     const dateLabel = `${ty}년 ${tm}월 ${td}일 (${wd})`;
     const ganjiLabel = `${STEMS[todayGanji.s]}${BRANCHES[todayGanji.b]}일 (${STEMS_KO[todayGanji.s]}${BRANCHES_KO[todayGanji.b]}일)`;
