@@ -315,6 +315,13 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
   border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
   font-size: 15px; font-family: inherit;
 }
+/* 생년월일 년 · 월 · 일 드롭다운 (달력 넘기기 없이 바로 선택) */
+.ymd-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
+.field .ymd-row select {
+  width: 100%; min-height: 46px; padding: 0 6px; font-size: 15.5px; font-weight: 700;
+  text-align: center; text-align-last: center; cursor: pointer;
+}
+.ymd-row select:focus-visible { outline: 2px solid var(--seal); outline-offset: 1px; }
 .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .seg-3 { grid-template-columns: repeat(3, 1fr); }
 .seg button {
@@ -536,9 +543,37 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
   .hub *, .hub *::before, .hub *::after { transition: none !important; animation: none !important; }
 }
 /* ─── ShowDalMall 유입 허브 푸터 끝 ─── */
+/* ═══ 상단 사이트 전환 바 (3개 사이트 바로가기 · 1줄 슬림) ═══ */
+.tsw {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: calc(2px + env(safe-area-inset-top)) 10px 2px;
+  min-height: 40px;
+  background: #FFFCF7;
+  border-bottom: 1px solid #DFD3BF;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.tsw::-webkit-scrollbar { display: none; }
+.tsw-link {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 36px; padding: 0 13px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1;
+  color: #5D5447; text-decoration: none; white-space: nowrap;
+  transition: background 120ms ease-out, color 120ms ease-out, transform 100ms ease-out;
+}
+.tsw-link:active { transform: scale(.97); }
+.tsw-link[aria-current="page"] { background: #B23A32; color: #FFF9F5; }
+.tsw-ico { font-size: 13px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 </style>
 </head>
 <body>
+<!-- 상단 사이트 전환 바: START -->
+<nav class="tsw" aria-label="사이트 바로가기">
+  <a class="tsw-link" href="https://sdong123.github.io/kl-tojeong/" aria-current="page" target="_blank" rel="noopener"><span class="tsw-ico" aria-hidden="true">🔮</span>운세</a>
+  <a class="tsw-link" href="https://sdong123.github.io/gtk-morning-news/" target="_blank" rel="noopener"><span class="tsw-ico" aria-hidden="true">📰</span>아침뉴스</a>
+  <a class="tsw-link" href="https://sdong123.github.io/lotto-645/" target="_blank" rel="noopener"><span class="tsw-ico" aria-hidden="true">🎱</span>로또</a>
+</nav>
+<!-- 상단 사이트 전환 바: END -->
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
@@ -602,8 +637,13 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
       </div>
     </div>
     <div class="field">
-      <label for="eBirth">생년월일 (1930~2030)</label>
-      <input id="eBirth" type="date" min="1930-01-01" max="2030-12-31" value="1990-01-01">
+      <label for="eBirthY">생년월일 (1930~2030)</label>
+      <div class="ymd-row">
+        <select id="eBirthY" class="ymd-select" aria-label="출생년도"></select>
+        <select id="eBirthM" class="ymd-select" aria-label="출생월"></select>
+        <select id="eBirthD" class="ymd-select" aria-label="출생일"></select>
+      </div>
+      <input id="eBirth" type="hidden" value="1990-01-01">
     </div>
     <div class="field">
       <label for="eTime">태어난 시간 (모르시면 '시간 모름')</label>
@@ -618,21 +658,6 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
   </p>
   <!-- ShowDalMall 유입 허브 푸터: START -->
   <footer class="hub tone-tojeong" aria-label="다른 사이트와 쇼달몰 안내">
-    <nav class="hub-nav" aria-label="다른 사이트로 이동">
-      <a class="hub-tab" href="https://sdong123.github.io/kl-tojeong/" aria-current="page" target="_blank" rel="noopener">
-        <span class="hub-emoji" aria-hidden="true">🔮</span>
-        <span class="hub-tab-label">오늘의 운세</span>
-      </a>
-      <a class="hub-tab" href="https://sdong123.github.io/gtk-morning-news/" target="_blank" rel="noopener">
-        <span class="hub-emoji" aria-hidden="true">📰</span>
-        <span class="hub-tab-label">GTK 아침뉴스</span>
-      </a>
-      <a class="hub-tab" href="https://sdong123.github.io/lotto-645/" target="_blank" rel="noopener">
-        <span class="hub-emoji" aria-hidden="true">🎱</span>
-        <span class="hub-tab-label">로또 6/45</span>
-      </a>
-    </nav>
-
     <section class="hub-ad" aria-label="쇼달몰 추천">
       <div class="hub-ad-main">
         <span class="hub-ad-mark" role="img" aria-label="쇼달몰 로고"></span>
@@ -685,8 +710,13 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
       </div>
     </div>
     <div class="field">
-      <label for="fBirth">생년월일 (1930~2030)</label>
-      <input id="fBirth" type="date" min="1930-01-01" max="2030-12-31" value="1990-01-01">
+      <label for="fBirthY">생년월일 (1930~2030)</label>
+      <div class="ymd-row">
+        <select id="fBirthY" class="ymd-select" aria-label="출생년도"></select>
+        <select id="fBirthM" class="ymd-select" aria-label="출생월"></select>
+        <select id="fBirthD" class="ymd-select" aria-label="출생일"></select>
+      </div>
+      <input id="fBirth" type="hidden" value="1990-01-01">
     </div>
     <div class="field">
       <label for="fTime">태어난 시간 (모르시면 '시간 모름')</label>
@@ -806,6 +836,71 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
     eTime.appendChild(opt2);
   });
 
+  // ── 생년월일: 년 · 월 · 일 3개 드롭다운 (달력 스크롤 없이 바로 선택) ──
+  const YMD_MIN_YEAR = 1930;
+  const YMD_MAX_YEAR = 2030;
+  function ymdPad(n) { return String(n).padStart(2, "0"); }
+  function ymdDaysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+  function buildYmd(prefix) {
+    const ySel = document.getElementById(prefix + "BirthY");
+    const mSel = document.getElementById(prefix + "BirthM");
+    const dSel = document.getElementById(prefix + "BirthD");
+    const hidden = document.getElementById(prefix + "Birth");
+    for (let y = YMD_MAX_YEAR; y >= YMD_MIN_YEAR; y--) {
+      const o = document.createElement("option");
+      o.value = String(y);
+      o.textContent = y + "년";
+      ySel.appendChild(o);
+    }
+    for (let m = 1; m <= 12; m++) {
+      const o = document.createElement("option");
+      o.value = String(m);
+      o.textContent = m + "월";
+      mSel.appendChild(o);
+    }
+    function fillDays(keepDay) {
+      const y = parseInt(ySel.value, 10) || 1990;
+      const m = parseInt(mSel.value, 10) || 1;
+      const max = ymdDaysInMonth(y, m);
+      const cur = Math.min(Math.max(1, keepDay || parseInt(dSel.value, 10) || 1), max);
+      dSel.innerHTML = "";
+      for (let d = 1; d <= max; d++) {
+        const o = document.createElement("option");
+        o.value = String(d);
+        o.textContent = d + "일";
+        dSel.appendChild(o);
+      }
+      dSel.value = String(cur);
+    }
+    function sync() {
+      hidden.value = ySel.value + "-" + ymdPad(mSel.value) + "-" + ymdPad(dSel.value);
+    }
+    ySel.addEventListener("change", () => { fillDays(parseInt(dSel.value, 10)); sync(); });
+    mSel.addEventListener("change", () => { fillDays(parseInt(dSel.value, 10)); sync(); });
+    dSel.addEventListener("change", sync);
+    return {
+      set(val) {
+        const mm = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(val || ""));
+        let y = mm ? parseInt(mm[1], 10) : 1990;
+        let m = mm ? parseInt(mm[2], 10) : 1;
+        let d = mm ? parseInt(mm[3], 10) : 1;
+        if (y < YMD_MIN_YEAR) y = YMD_MIN_YEAR;
+        if (y > YMD_MAX_YEAR) y = YMD_MAX_YEAR;
+        if (m < 1) m = 1;
+        if (m > 12) m = 12;
+        ySel.value = String(y);
+        mSel.value = String(m);
+        fillDays(d);
+        sync();
+      },
+      get() { sync(); return hidden.value; }
+    };
+  }
+  const eBirthYmd = buildYmd("e");
+  const fBirthYmd = buildYmd("f");
+  eBirthYmd.set("1990-01-01");
+  fBirthYmd.set("1990-01-01");
+
   // Empty state form controls
   let eGender = "M";
   let eCal = "solar";
@@ -816,7 +911,7 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
     btn.addEventListener("click", () => { eCal = btn.dataset.val; setSeg("eCalSeg", eCal); });
   });
   document.getElementById("eSubmitBtn").addEventListener("click", () => {
-    const birthDate = document.getElementById("eBirth").value;
+    const birthDate = eBirthYmd.get();
     if (!birthDate) return;
     const name = document.getElementById("eName").value.trim() || "방문자";
     const prof = {
@@ -861,7 +956,7 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
       fName.value = prof.name;
       fGender = prof.gender;
       fCal = prof.calendar === "lunar" ? (prof.isLeap ? "leap" : "lunar") : "solar";
-      fBirth.value = prof.birthDate;
+      fBirthYmd.set(prof.birthDate);
       fTime.value = String(prof.timeSlot);
     } else {
       editingId = null;
@@ -869,7 +964,7 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
       fName.value = "";
       fGender = "M";
       fCal = "solar";
-      fBirth.value = "1990-01-01";
+      fBirthYmd.set("1990-01-01");
       fTime.value = "-1";
     }
     setSeg("fGenderSeg", fGender);
@@ -883,7 +978,7 @@ h1, h2, h3, .serif { font-family: Hahmlet, Georgia, serif; }
 
   document.getElementById("saveProfileBtn").addEventListener("click", () => {
     const name = fName.value.trim() || "새 인물";
-    const birthDate = fBirth.value;
+    const birthDate = fBirthYmd.get();
     if (!birthDate) return;
     const isOwner = editingId ? !!profiles.find(p => p.id === editingId)?.isOwner : false;
     const prof = {
